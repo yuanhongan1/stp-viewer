@@ -1,0 +1,14 @@
+{
+  "name": "STP Viewer - STEP三维模型查看器",
+  "short_name": "STP Viewer",
+  "description": "在 iPhone 上本地查看 STEP/STP 三维模型",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0e151c",
+  "theme_color": "#101820",
+  "orientation": "any",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

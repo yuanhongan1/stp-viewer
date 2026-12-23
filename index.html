@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="STP Viewer">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>STP Viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">3D</div><div><strong>STP Viewer</strong><small>STEP MODEL VIEWER</small></div></div>
+    <button id="openBtn" class="open-btn">打开文件</button>
+    <input id="fileInput" type="file" accept=".stp,.step,model/step,application/step" hidden>
+  </header>
+  <main>
+    <section id="viewer" class="viewer">
+      <div id="emptyState" class="empty-state">
+        <div class="cube-icon">◇</div>
+        <h1>查看三维模型</h1>
+        <p>导入 iPhone 文件 App 中的 .STP 或 .STEP 文件</p>
+        <button id="emptyOpenBtn" class="primary-btn">选择 STEP 文件</button>
+        <span class="hint">模型在本机浏览器中解析，不上传到服务器</span>
+      </div>
+      <div id="canvasHost"></div>
+      <div id="loading" class="loading" hidden><div class="spinner"></div><strong id="loadingTitle">正在读取模型…</strong><span id="loadingDetail">请稍候</span></div>
+      <div id="errorBox" class="error-box" hidden></div>
+      <div class="viewer-tools" id="viewerTools" hidden>
+        <button data-action="home" title="适应屏幕">适应</button>
+        <button data-action="wire" title="线框显示">线框</button>
+        <button data-action="color" title="切换颜色">颜色</button>
+      </div>
+      <div class="gesture-tip" id="gestureTip" hidden>单指旋转 · 双指缩放 · 双指平移</div>
+    </section>
+    <section class="filebar" id="fileBar" hidden>
+      <div class="file-info"><span class="file-dot"></span><div><strong id="fileName">未加载文件</strong><small id="fileMeta">—</small></div></div>
+      <button id="closeBtn" class="text-btn">关闭模型</button>
+    </section>
+    <section class="info-note">
+      <strong>当前版本：基础查看</strong>
+      <p>支持 STEP/STP 导入、旋转、缩放、平移、适应屏幕及显示模式切换。首次加载解析组件需要网络；模型文件本身仅在本机处理。</p>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/occt-import-js@0.0.23/dist/occt-import-js.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
